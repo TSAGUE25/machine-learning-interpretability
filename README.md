@@ -1,4 +1,4 @@
-# Interprétabilité ML — SHAP, PDP & ICE
+﻿# Interprétabilité ML — SHAP, PDP & ICE
 
 > **Expliquer les prédictions d'un modèle Machine Learning aux équipes métier**
 
@@ -114,9 +114,9 @@ Extension à XGBoost, LightGBM. LIME pour comparaison. Interface Streamlit.
 
 ---
 
-## Auteur
+## Contributors
 
-**Emmanuel TSAGUE** — Data Scientist / Data Analyst
+**TSAGUE Emmanuel** — Data Scientist / Data Analyst
 Domaine : Machine Learning · XAI · Explicabilité · Data Science
 GitHub : [TSAGUE25](https://github.com/TSAGUE25)
 
