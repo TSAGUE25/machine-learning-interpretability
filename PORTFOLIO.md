@@ -1,14 +1,13 @@
 # CAS D'USAGE 6 — Interprétabilité d'un Modèle Machine Learning
 ## Expliquer les prédictions aux métiers pour rendre le ML acceptable et actionnable
 
-> **Auteur :** Emmanuel TSAGUE — Data Scientist / Data Analyst  
+> **Auteur :** TSAGUE EMMANUEL — Data Scientist / Data Analyst  
 > **Domaine :** Machine Learning, Explicabilité, XAI, Aide à la décision  
 > **Repository GitHub :** `machine-learning-interpretability`  
 > **Statut :** Portfolio — données simulées  
 > **Date :** Juin 2026
 
 ---
-
 ## 1. TITRE ET RÉSUMÉ EXÉCUTIF
 
 **"Interprétabilité d'un modèle Machine Learning — Rendre les prédictions compréhensibles pour les décideurs métier"**
@@ -22,7 +21,6 @@ Un modèle Random Forest prédit le risque d'anomalie d'un équipement industrie
 **Résultats hypothétiques :** modèle avec ROC-AUC = 0,87, top 3 variables explicatives identifiées, explications individuelles pour chaque prédiction critique.
 
 ---
-
 ## 2. CONTEXTE MÉTIER
 
 Un modèle ML n'est utile que s'il est utilisé. Pour être utilisé, il doit être compris. Dans les environnements industriels, énergétiques ou financiers réglementés, la réglementation impose souvent de pouvoir justifier une décision algorithmique :
@@ -35,7 +33,6 @@ Un modèle ML n'est utile que s'il est utilisé. Pour être utilisé, il doit ê
 > **RGPD Article 22 :** le droit à l'explication — toute personne a le droit de ne pas faire l'objet d'une décision entièrement automatisée ayant un effet juridique significatif sur elle, et d'obtenir une explication sur cette décision.
 
 ---
-
 ## 3. POURQUOI CE SUJET EXISTE
 
 | Raison | Impact |
@@ -47,7 +44,6 @@ Un modèle ML n'est utile que s'il est utilisé. Pour être utilisé, il doit ê
 | **Amélioration continue** | Identifier les variables importantes pour enrichir les données | Performance |
 
 ---
-
 ## 4. PROBLÈME MÉTIER
 
 > "Notre modèle prédit correctement 87 % du temps, mais les techniciens refusent de l'utiliser. Ils disent qu'ils ne comprennent pas pourquoi il alerte sur certains équipements."
@@ -60,7 +56,6 @@ Un modèle ML n'est utile que s'il est utilisé. Pour être utilisé, il doit ê
 5. Valider que le modèle utilise les "bonnes" variables selon l'expertise métier
 
 ---
-
 ## 5. OBJECTIFS DU PROJET
 
 | Objectif | Méthode | Livrable |
@@ -72,7 +67,6 @@ Un modèle ML n'est utile que s'il est utilisé. Pour être utilisé, il doit ê
 | Communiquer | Fiches explicatives métier | Document non-technique |
 
 ---
-
 ## 6. DONNÉES UTILISÉES
 
 > **Données simulées — cas équipements industriels.**
@@ -116,7 +110,6 @@ df.to_csv("data_sample/equipements_capteurs.csv", index=False)
 ```
 
 ---
-
 ## 7. MODÉLISATION
 
 ```python
@@ -153,7 +146,6 @@ print(f"ROC-AUC : {roc_auc_score(y_test, y_proba):.3f}")
 ```
 
 ---
-
 ## 8. MÉTHODES D'INTERPRÉTABILITÉ
 
 ### A. Importance des variables (Feature Importance)
@@ -321,7 +313,6 @@ print(fn[feature_names].describe().loc[["mean","50%"]].T)
 ```
 
 ---
-
 ## 9. DÉMARCHE ÉTAPE PAR ÉTAPE
 
 ```
@@ -336,7 +327,6 @@ print(fn[feature_names].describe().loc[["mean","50%"]].T)
 ```
 
 ---
-
 ## 10. MÉTRIQUES
 
 | Métrique | Définition | Valeur simulée | Interprétation |
@@ -352,7 +342,6 @@ print(fn[feature_names].describe().loc[["mean","50%"]].T)
 > **PR-AUC (Precision-Recall AUC) :** plus pertinent que le ROC-AUC quand les classes sont très déséquilibrées. Si les pannes représentent 5 % des cas, un modèle qui prédit toujours "pas de panne" a un ROC-AUC de 0,5 mais un PR-AUC très bas.
 
 ---
-
 ## 11. RÉSULTATS SIMULÉS
 
 **Top 3 variables les plus importantes (SHAP) :**
@@ -367,7 +356,6 @@ print(fn[feature_names].describe().loc[["mean","50%"]].T)
 - Facteur protecteur : taux_charge = 45 % (faible) → -0,09 SHAP
 
 ---
-
 ## 12. VALEUR MÉTIER
 
 | Valeur | Description |
@@ -379,7 +367,6 @@ print(fn[feature_names].describe().loc[["mean","50%"]].T)
 | **Formation** | Les SHAP plots éduquent les équipes sur les facteurs de risque |
 
 ---
-
 ## 13. LIMITES
 
 | Limite | Description |
@@ -391,7 +378,6 @@ print(fn[feature_names].describe().loc[["mean","50%"]].T)
 | Compréhension des utilisateurs | Les graphiques SHAP ne sont pas toujours intuitifs pour les non-techniciens |
 
 ---
-
 ## 14. AMÉLIORATIONS
 
 - LIME (Local Interpretable Model-agnostic Explanations) — alternative à SHAP pour les non-arbres
@@ -403,7 +389,6 @@ print(fn[feature_names].describe().loc[["mean","50%"]].T)
 > **LIME :** méthode qui explique une prédiction individuelle en créant un modèle simple (régression linéaire) localement autour de l'observation à expliquer.
 
 ---
-
 ## 15. ARCHITECTURE GITHUB
 
 ```
@@ -435,87 +420,6 @@ machine-learning-interpretability/
 ```
 
 ---
-
-## 16. README GITHUB
-
-```markdown
-# Machine Learning Interpretability
-## Rendre les prédictions ML compréhensibles pour les métiers
-
-> **Auteur :** Emmanuel TSAGUE | **Données :** simulées
-
-## Objectif
-Démontrer les méthodes d'interprétabilité ML (Feature Importance, SHAP, PDP/ICE)
-sur un cas de détection de risque d'équipement industriel.
-
-## Méthodes démontrées
-Feature Importance · Permutation Importance · SHAP global/local · PDP · ICE · Analyse erreurs
-
-## Résultats (simulés)
-ROC-AUC = 0,87 · Top variable : vibration_rms · Explications individuelles par équipement
-
-## Avertissement
-Données entièrement simulées — aucune donnée réelle.
-```
-
----
-
-## 17. VERSION CV
-
-> Interprétabilité d'un modèle Random Forest de détection de risque industriel : Feature Importance, Permutation Importance, SHAP (global et local), PDP/ICE, analyse des faux négatifs, génération automatique de fiches d'explication métier — Python, scikit-learn, shap, matplotlib.
-
----
-
-## 18. VERSION ENTRETIEN
-
-"J'ai travaillé sur l'interprétabilité d'un modèle de détection de risque d'équipement. Le problème : un Random Forest performant (ROC-AUC = 0,87) était refusé par les techniciens qui ne comprenaient pas ses alertes. J'ai mis en place trois niveaux d'explication : d'abord, l'importance globale des variables pour montrer quels capteurs influencent le plus le modèle — la vibration et l'âge ressortent en premier ; ensuite, SHAP pour expliquer chaque prédiction individuelle : pour cet équipement précis, pourquoi le modèle alerte, et quels facteurs poussent vers le risque ou le protègent ; enfin, les PDP pour montrer comment la probabilité de panne évolue avec la vibration. La difficulté n'était pas technique — c'était pédagogique : traduire les graphiques SHAP en langage compréhensible pour un technicien de maintenance."
-
----
-
-## 19. VERSION PORTFOLIO
-
-Ce projet démontre une compétence différenciante pour un Data Scientist : ne pas seulement construire un modèle performant, mais le rendre acceptable par ses utilisateurs. L'interprétabilité est la clé du passage de la preuve de concept au déploiement en production. Les méthodes présentées (SHAP, PDP, analyse des erreurs) sont universelles et s'appliquent à tout modèle de classification ou régression.
-
----
-
-## 20. POST LINKEDIN
-
-**Un modèle performant que personne n'utilise, ça vaut zéro.**
-
-Dans beaucoup d'organisations, les projets ML s'arrêtent à la proof of concept. Le modèle tourne en local, produit de belles métriques, puis disparaît dans un tiroir.
-
-La raison la plus fréquente : les utilisateurs ne comprennent pas ses décisions.
-
-C'est exactement le problème que j'ai traité dans ce cas d'usage sur l'interprétabilité ML :
-
-Un Random Forest prédit le risque de panne d'équipements industriels avec un ROC-AUC de 0,87 (simulé). Mais les techniciens refusent de l'utiliser.
-
-La solution : SHAP.
-
-Pour chaque équipement alerté, le modèle explique maintenant : "Cet équipement est à risque principalement parce que sa vibration est à 8,4 mm/s (normale < 5), et qu'il a 12 ans. Son faible taux de charge le protège partiellement."
-
-Ce n'est plus une boîte noire. C'est un outil de décision.
-
-`#MachineLearning` `#XAI` `#SHAP` `#Interprétabilité` `#DataScience` `#Maintenance`
-
----
-
-## 21. QUESTIONS D'ENTRETIEN
-
-**Q : Quelle différence entre Feature Importance et SHAP ?**
-> Feature Importance est une mesure globale fournie par le modèle : elle dit quelle variable est la plus utilisée en moyenne dans tous les arbres. SHAP est une mesure locale ET globale : elle dit combien chaque variable contribue à UNE prédiction spécifique, et on peut agréger ces contributions individuelles pour avoir une vue globale plus fiable. SHAP est plus précis mais plus lent.
-
-**Q : Qu'est-ce qu'un Waterfall SHAP ?**
-> Un graphique waterfall SHAP montre, pour une observation individuelle, comment chaque variable fait monter ou descendre la probabilité à partir de la valeur de base (la prédiction moyenne). On part de la gauche (valeur de base) et on additionne les contributions de chaque variable pour arriver à la prédiction finale.
-
-**Q : Pourquoi utiliser Permutation Importance plutôt que Feature Importance ?**
-> La Feature Importance intrinsèque d'un Random Forest favorise les variables à haute cardinalité (beaucoup de valeurs distinctes). La Permutation Importance est model-agnostic et mesure l'impact réel sur la performance : si mélanger une variable ne dégrade pas le score, elle n'est pas vraiment importante, quelle que soit sa position dans les arbres.
-
-**Q : Comment expliquer SHAP à un non-technicien ?**
-> "Imaginez un groupe de 10 joueurs qui marquent ensemble 100 points. SHAP calcule quelle part de ces 100 points chaque joueur a vraiment contribué, en considérant toutes les combinaisons d'équipes possibles. Pour votre équipement, la vibration a contribué à 31 points de risque, l'âge à 18 points. Sans eux, la probabilité de panne aurait été beaucoup plus faible."
-
----
-
 ## 22-23. COMPÉTENCES DÉMONTRÉES
 
 | Compétence | Preuve | Valeur | Phrase CV |
@@ -528,4 +432,22 @@ Ce n'est plus une boîte noire. C'est un outil de décision.
 
 ---
 
-*Fin du document — Emmanuel TSAGUE — CAS 6 — Interprétabilité ML*
+*Fin du document — TSAGUE EMMANUEL — CAS 6 — Interprétabilité ML*
+---
+
+## Contact & Liens
+
+**TSAGUE EMMANUEL** - Data Scientist
+
+| | |
+|---|---|
+| Email | [emmatsague@yahoo.fr](mailto:emmatsague@yahoo.fr) |
+| GitHub | [github.com/TSAGUE25](https://github.com/TSAGUE25) |
+| Formation | Datascientest 2024 |
+| Experience | EDF MAD EDVANCE |
+| Domaines | Machine Learning - Data Analysis - Energie |
+
+---
+
+> Toutes les donnees de ce depot sont simulees et anonymisees.  
+> Aucune donnee reelle ou confidentielle n'est presente.

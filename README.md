@@ -116,8 +116,9 @@ Extension à XGBoost, LightGBM. LIME pour comparaison. Interface Streamlit.
 
 ## Contributors
 
-**TSAGUE Emmanuel** — Data Scientist / Data Analyst
-Domaine : Machine Learning · XAI · Explicabilité · Data Science
-GitHub : [TSAGUE25](https://github.com/TSAGUE25)
+**TSAGUE EMMANUEL** - Data Scientist  
+Specialise en Machine Learning, Data Analysis et systemes decisionnels.  
+Formation Datascientest 2024 | EDF MAD EDVANCE  
+Email : [emmatsague@yahoo.fr](mailto:emmatsague@yahoo.fr)  
+GitHub : [github.com/TSAGUE25](https://github.com/TSAGUE25)
 
-> Voir [PORTFOLIO.md](PORTFOLIO.md) pour la documentation complète du cas d'usage (24 sections).
